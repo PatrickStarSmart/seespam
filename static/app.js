@@ -2,14 +2,50 @@
   "use strict";
 
   const EXAMPLES = {
-    ex1: {
-      id: "SELAMAT!!! Anda pemenang undian Rp 50 juta. Klaim hadiah gratis sekarang: http://promo-hadiah.example atau hubungi 081234567890",
-      en: "WINNER!!! Claim your free cash prize now: http://prize.example or call 081234567890"
-    },
-    ex2: {
-      id: "Halo, rapat tim dipindah ke besok jam 10 di ruang 3. Tolong bawa laporan mingguan ya.",
-      en: "Hi, the team meeting moved to 10 tomorrow in room 3. Please bring the weekly report."
-    }
+    ex1: [
+      {
+        id: "Selamat! Anda memenangkan hadiah Rp 25 juta. Klaim sekarang di https://hadiah.example sebelum batas waktu berakhir.",
+        en: "Congratulations! You won a $5,000 prize. Claim it now at https://prize.example before the offer expires."
+      },
+      {
+        id: "Akun Anda akan diblokir hari ini. Verifikasi kata sandi melalui https://verifikasi.example agar akses tetap aktif.",
+        en: "Your account will be blocked today. Verify your password at https://verify.example to keep access."
+      },
+      {
+        id: "Transfer hadiah Anda tertahan. Bayar biaya administrasi sekarang melalui https://pencairan.example untuk menerima uang.",
+        en: "Your prize transfer is on hold. Pay a processing fee at https://release.example to receive the money."
+      },
+      {
+        id: "Paket gagal dikirim. Klik https://kirimulang.example dan bayar biaya pengiriman ulang sekarang.",
+        en: "Delivery failed. Click https://redelivery.example and pay a redelivery fee now."
+      },
+      {
+        id: "Anda terpilih mendapat voucher gratis! Tukarkan hadiah melalui https://voucher.example sekarang.",
+        en: "You were selected for a free voucher! Redeem your reward at https://voucher.example now."
+      }
+    ],
+    ex2: [
+      {
+        id: "Halo, rapat tim dipindah ke besok pukul 10. Tolong bawa laporan mingguan.",
+        en: "Hi, the team meeting moved to 10 tomorrow. Please bring the weekly report."
+      },
+      {
+        id: "Terima kasih sudah mengirim catatannya. Saya akan meninjau dan memberi kabar besok.",
+        en: "Thanks for sending the notes. I’ll review them and get back to you tomorrow."
+      },
+      {
+        id: "Jangan lupa, makan siang bersama tim hari Jumat pukul 12.30 di kantin.",
+        en: "Reminder: team lunch is Friday at 12:30 in the cafeteria."
+      },
+      {
+        id: "Buku yang kamu pinjam ada di meja saya. Silakan ambil saat kamu ke kantor.",
+        en: "The book you borrowed is on my desk. Pick it up next time you’re in the office."
+      },
+      {
+        id: "Saya sudah memperbarui dokumen proyek. Silakan beri komentar jika ada bagian yang perlu diubah.",
+        en: "I updated the project document. Please leave a comment if anything needs changing."
+      }
+    ]
   };
   const $ = selector => document.querySelector(selector);
   const textInput = $("#text");
@@ -19,6 +55,18 @@
   const goLabel = $("#go-label");
   const t = (key, values) => window.seespamI18n.t(key, values);
   let latestPrediction = null;
+  const lastExampleIndexes = {};
+
+  function generateExample(id) {
+    const examples = EXAMPLES[id];
+    const previousIndex = lastExampleIndexes[id];
+    const availableIndexes = examples
+      .map((_, index) => index)
+      .filter(index => index !== previousIndex);
+    const index = availableIndexes[Math.floor(Math.random() * availableIndexes.length)];
+    lastExampleIndexes[id] = index;
+    return examples[index];
+  }
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -145,11 +193,12 @@
     if (latestPrediction) renderPrediction(latestPrediction);
   });
 
-  Object.entries(EXAMPLES).forEach(([id, translations]) => {
+  Object.keys(EXAMPLES).forEach(id => {
     $(`#${id}`).addEventListener("click", () => {
+      const example = generateExample(id);
       subjectInput.value = "";
       formatInput.value = "text";
-      textInput.value = translations[window.seespamI18n.language];
+      textInput.value = example[window.seespamI18n.language];
       updateCharacterCount();
       textInput.focus();
     });
