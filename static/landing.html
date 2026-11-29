@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Periksa pola spam dengan hasil yang transparan dan kendali tetap pada Anda.">
+  <title data-i18n="pageTitleHome">SeeSpam — pemeriksaan pesan</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a class="brand" href="/" aria-label="SeeSpam, beranda"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+      <div class="nav-links">
+        <a class="active" href="/" aria-current="page" data-i18n="navHome">Beranda</a>
+        <a href="/checker.html" data-i18n="navChecker">Periksa teks</a>
+        <a href="/inbox.html" data-i18n="navInbox">Inbox Gmail</a>
+        <a href="/help.html" data-i18n="navHelp">Bantuan</a>
+        <a href="/settings.html" data-i18n="navSettings">Pengaturan</a>
+        <a href="/privacy.html" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <label class="language-control"><span data-i18n="language">Bahasa</span><select id="language-selector" aria-label="Bahasa" data-i18n-aria="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+    </nav>
+  </header>
+  <main class="shell page-main">
+    <section class="landing-hero">
+      <div class="landing-copy">
+        <p class="eyebrow" data-i18n="landEyebrow">Pemeriksaan pesan yang transparan</p>
+        <h1 data-i18n="landTitle">Kenali pola mencurigakan sebelum Anda merespons.</h1>
+        <p class="lead" data-i18n="landLead">Periksa pesan secara manual atau tinjau inbox Gmail dengan izin baca-saja. Lihat skor, kata pemicu, dan batas analisisnya.</p>
+        <div class="action-row landing-actions">
+          <a class="button button-primary" href="/checker.html" data-i18n="landCheckCta">Periksa sebuah pesan</a>
+          <a class="text-link" href="/inbox.html" data-i18n="landInboxCta">Buka pemindaian Gmail</a>
+        </div>
+      </div>
+      <aside class="preview-card" aria-label="Contoh hasil pemeriksaan">
+        <div class="preview-top">
+          <span class="eyebrow" data-i18n="previewLabel">Contoh hasil</span>
+          <span class="badge review" data-i18n="previewFlag">Review</span>
+        </div>
+        <p class="preview-subject" data-i18n="previewSubject">Permintaan verifikasi hadiah</p>
+        <div class="preview-score"><span data-i18n="previewScore">Skor spam</span><strong>47.2 / 100</strong></div>
+        <div class="score-bar" aria-hidden="true"><div class="score-fill review preview-fill"></div></div>
+        <p class="preview-reason" data-i18n="previewReason">Kata pemicu: hadiah, klaim</p>
+      </aside>
+    </section>
+
+    <section class="content-section landing-method">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="signalsEyebrow">01 / Sinyal</p><h2 data-i18n="landMethodTitle">Apa yang benar-benar diperiksa</h2></div>
+        <p class="section-description" data-i18n="landMethodLead">Model mengukur sinyal teks, bukan niat atau konteks pengirim.</p>
+      </div>
+      <ol class="signal-rows">
+        <li><span class="step-number">01</span><div><h3 data-i18n="landSignal1">Kecocokan kata</h3><p data-i18n="landSignal1Desc">Kata pada leksikon lokal yang disimpan bersama model.</p></div><span class="signal-code">X1</span></li>
+        <li><span class="step-number">02</span><div><h3 data-i18n="landSignal2">Kapital dan simbol</h3><p data-i18n="landSignal2Desc">Proporsi huruf kapital dan tanda !, $, % atau *.</p></div><span class="signal-code">X2</span></li>
+        <li><span class="step-number">03</span><div><h3 data-i18n="landSignal3">Tautan dan angka</h3><p data-i18n="landSignal3Desc">URL serta rangkaian angka panjang.</p></div><span class="signal-code">X3</span></li>
+      </ol>
+    </section>
+
+    <section class="content-section steps-section landing-steps">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="workflowEyebrow">02 / Alur</p><h2 data-i18n="landStepsTitle">Tinjau dengan kendali Anda</h2></div></div>
+      <ol class="steps-list">
+        <li><span class="step-number">01</span><div><h3 data-i18n="landStep1Title">Pilih sumber</h3><p data-i18n="landStep1Desc">Tempel satu pesan atau pilih kategori dan rentang waktu Gmail.</p></div></li>
+        <li><span class="step-number">02</span><div><h3 data-i18n="landStep2Title">Lihat alasan</h3><p data-i18n="landStep2Desc">Setiap hasil menampilkan skor, verdict, dan kata pemicu.</p></div></li>
+        <li><span class="step-number">03</span><div><h3 data-i18n="landStep3Title">Putuskan sendiri</h3><p data-i18n="landStep3Desc">Safe, Review, dan Spam adalah petunjuk pola, bukan keputusan otomatis.</p></div></li>
+      </ol>
+      <p class="threshold-note" data-i18n="landThresholds">Ambang awal: Safe di bawah 40, Review 40–54, Spam mulai 55.</p>
+    </section>
+
+    <section class="privacy-callout">
+      <div><p class="eyebrow" data-i18n="consentEyebrow">03 / Persetujuan</p><h2 data-i18n="landPrivacyTitle">Pemindaian Gmail dengan persetujuan</h2><p data-i18n="landPrivacyDesc">SeeSpam meminta akses Gmail baca-saja. Isi pesan diproses sementara dan tidak disimpan oleh aplikasi.</p></div>
+      <a class="text-link" href="/privacy.html" data-i18n="landPrivacyLink">Baca kebijakan privasi dan persetujuan</a>
+    </section>
+  </main>
+  <footer class="site-footer shell">
+    <a class="brand brand-small" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+    <span data-i18n="safeDisclaimer">Perkiraan pola, bukan kepastian. Jangan masukkan informasi rahasia.</span>
+    <a href="/help.html" data-i18n="navHelp">Bantuan</a>
+  </footer>
+</body>
+</html>

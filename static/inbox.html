@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pindai pesan Gmail terpilih dengan izin baca-saja.">
+  <title data-i18n="pageTitleInbox">Inbox Gmail — SeeSpam</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/inbox.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+      <div class="nav-links">
+        <a href="/" data-i18n="navHome">Beranda</a><a href="/checker.html" data-i18n="navChecker">Periksa teks</a>
+        <a class="active" href="/inbox.html" aria-current="page" data-i18n="navInbox">Inbox Gmail</a>
+        <a href="/help.html" data-i18n="navHelp">Bantuan</a><a href="/settings.html" data-i18n="navSettings">Pengaturan</a>
+        <a href="/privacy.html" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <label class="language-control"><span data-i18n="language">Bahasa</span><select id="language-selector" aria-label="Bahasa" data-i18n-aria="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+    </nav>
+  </header>
+  <main class="shell page-main">
+    <section class="page-intro">
+      <p class="eyebrow" data-i18n="navInbox">Inbox Gmail</p>
+      <h1 data-i18n="inboxTitle">Tinjau pesan Gmail</h1>
+      <p class="lead" data-i18n="inboxLead">Hubungkan akun dengan akses baca-saja. Hasil hanya tersedia selama sesi browser ini.</p>
+    </section>
+
+    <section class="panel inbox-connect" aria-labelledby="connection-title">
+      <div class="section-heading"><div><p class="eyebrow">OAuth / Read-only</p><h2 id="connection-title" data-i18n="navInbox">Inbox Gmail</h2></div><span id="connection-status" class="status-pill" role="status" data-i18n="inboxLoading">Memuat status Gmail…</span></div>
+      <p class="consent-copy"><span data-i18n="consentLead">Saya telah membaca dan menyetujui</span> <a href="/privacy.html" data-i18n="privacyLink">kebijakan privasi</a>.</p>
+      <label class="consent-check"><input id="consent" type="checkbox"><span data-i18n="consentLabel">Saya setuju untuk memproses pesan yang saya pilih selama pemindaian.</span></label>
+      <div class="action-row">
+        <button id="connect" class="button button-primary" type="button" disabled data-i18n="connectButton">Hubungkan Gmail</button>
+        <form id="logout-form" action="/auth/logout" method="post" class="hidden"><button id="disconnect" class="button button-secondary" type="submit" data-i18n="disconnectButton">Putuskan Gmail</button></form>
+        <a class="text-link" href="/settings.html" data-i18n="navSettings">Pengaturan</a>
+      </div>
+      <p id="inbox-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel scan-panel" aria-labelledby="scan-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Gmail API</p><h2 id="scan-title" data-i18n="scanButton">Pindai pesan</h2></div>
+        <a class="text-link" href="/privacy.html" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <div class="scan-summary" id="scan-summary"></div>
+      <div class="scan-controls">
+        <div class="field"><label for="verdict-filter" data-i18n="filterLabel">Filter verdict</label><select id="verdict-filter">
+          <option value="all" data-i18n="filterAll">Semua verdict</option>
+          <option value="safe" data-i18n="verdictSafe">SAFE</option>
+          <option value="review" data-i18n="verdictReview">REVIEW</option>
+          <option value="spam" data-i18n="verdictSpam">SPAM</option>
+        </select></div>
+        <button id="scan" class="button button-primary" type="button" disabled data-i18n="scanButton">Pindai pesan</button>
+      </div>
+      <p id="scan-status" class="status-message" role="status" aria-live="polite"></p>
+      <div class="table-scroll inbox-table-wrap">
+        <table class="inbox-table">
+          <thead><tr>
+            <th data-i18n="messageColumn">Pesan</th><th data-i18n="senderColumn">Pengirim</th>
+            <th data-i18n="verdictColumn">Verdict</th><th data-i18n="scoreColumn">Skor</th><th data-i18n="detailsColumn">Rincian</th>
+          </tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+      <p id="empty-state" class="empty-state hidden" data-i18n="inboxEmpty">Tidak ada pesan yang cocok dengan pilihan ini.</p>
+    </section>
+    <p class="disclaimer" data-i18n="safeDisclaimer">Perkiraan pola, bukan kepastian. Jangan masukkan informasi rahasia.</p>
+  </main>
+  <footer class="site-footer shell"><a class="brand brand-small" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a><span data-i18n="footerLine">Keputusan tetap di tangan Anda.</span></footer>
+</body>
+</html>

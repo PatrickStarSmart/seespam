@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Periksa pola spam pada sebuah pesan atau email.">
+  <title data-i18n="pageTitleChecker">Periksa teks — SeeSpam</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+      <div class="nav-links">
+        <a href="/" data-i18n="navHome">Beranda</a><a class="active" href="/checker.html" aria-current="page" data-i18n="navChecker">Periksa teks</a>
+        <a href="/inbox.html" data-i18n="navInbox">Inbox Gmail</a><a href="/help.html" data-i18n="navHelp">Bantuan</a>
+        <a href="/settings.html" data-i18n="navSettings">Pengaturan</a><a href="/privacy.html" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <label class="language-control"><span data-i18n="language">Bahasa</span><select id="language-selector" aria-label="Bahasa" data-i18n-aria="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+    </nav>
+  </header>
+  <main class="shell page-main">
+    <section class="page-intro">
+      <p class="eyebrow" data-i18n="checkerEyebrow">Pemeriksa pesan</p>
+      <h1 data-i18n="checkerTitle">Periksa pesan atau email</h1>
+      <p class="lead" data-i18n="checkerLead">Subjek dan isi dinilai bersama. Teks di atas 5.000 karakter dipotong setelah pembersihan.</p>
+    </section>
+    <section class="panel checker" aria-labelledby="checker-prompt">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="checkerEyebrow">Pemeriksa pesan</p><h2 id="checker-prompt" data-i18n="checkerPrompt">Apa isi pesannya?</h2></div>
+        <span class="privacy-tag"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5 16 5v4.7c0 3.6-2.4 6.3-6 7.8-3.6-1.5-6-4.2-6-7.8V5l6-2.5Z"/><path d="m7.5 9.8 1.7 1.7 3.5-3.7"/></svg><span data-i18n="privacyNoStorage">Tidak ada isi email yang disimpan.</span></span>
+      </div>
+      <div class="email-fields">
+        <div class="field"><label for="subject"><span data-i18n="subjectLabel">Subjek email</span> <span class="muted" data-i18n="optional">(opsional)</span></label><input id="subject" type="text" maxlength="2000" placeholder="Subject"></div>
+        <div class="field"><label for="format" data-i18n="formatLabel">Format isi pesan</label><select id="format"><option value="text" data-i18n="textOption">Teks biasa</option><option value="html" data-i18n="htmlOption">HTML email</option></select></div>
+      </div>
+      <label for="text" data-i18n="bodyLabel">Isi pesan atau email</label>
+      <textarea id="text" maxlength="100000" placeholder="Paste a message or email…" aria-describedby="input-help format-help char-count"></textarea>
+      <div class="input-meta"><span id="input-help" data-i18n="inputHelp">Subjek ikut dinilai. Kutipan balasan dan tanda tangan umum dihapus jika dikenali.</span><span id="char-count" aria-live="polite">0 / 100,000</span></div>
+      <p class="input-hint" id="format-help" data-i18n="charHelp">Skor memakai maksimal 5.000 karakter hasil pembersihan. Tekan Ctrl + Enter untuk memeriksa.</p>
+      <div class="action-row">
+        <button class="button button-primary" id="go" type="button"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m12.5 12.5 4 4"/></svg><span id="go-label" data-i18n="checkButton">Periksa pesan</span></button>
+        <button class="button button-secondary" id="ex1" type="button" data-i18n="spamExample">Muat contoh spam</button>
+        <button class="button button-secondary" id="ex2" type="button" data-i18n="hamExample">Muat contoh biasa</button>
+        <span id="msg" class="status-message" role="status" aria-live="polite"></span>
+      </div>
+      <section id="result" class="result-panel hidden" aria-live="polite" aria-labelledby="result-title">
+        <div class="result-top"><div><p class="eyebrow" data-i18n="checkResult">Hasil pemeriksaan</p><h2 id="result-title" data-i18n="resultTitle">Penilaian pesan</h2></div><span id="badge" class="badge"></span></div>
+        <div class="score-line"><strong id="score"></strong><span id="thr" class="muted"></span></div>
+        <p id="processing-note" class="processing-note"></p>
+        <div class="score-bar" role="img" aria-label="Skor spam dari nol sampai seratus" data-i18n-aria="chartAria"><div class="score-fill" id="fill"></div><span class="score-marker" id="mark" title="Spam threshold"></span></div>
+        <div class="scale-labels"><span>0</span><span>Review / Spam</span><span>100</span></div>
+        <div class="feature-grid" id="chips"></div>
+        <div class="detail-grid">
+          <div class="detail-block"><h3 data-i18n="featureTriggers">Kata pemicu</h3><p id="hits" class="detail-copy"></p></div>
+          <div class="detail-block"><h3 data-i18n="activeRules">Aturan fuzzy aktif</h3><div class="table-scroll"><table><thead><tr><th data-i18n="ruleHeader">Aturan</th><th data-i18n="strengthHeader">Kekuatan</th></tr></thead><tbody id="rules"></tbody></table></div></div>
+        </div>
+      </section>
+    </section>
+    <p class="disclaimer" data-i18n="safeDisclaimer">Perkiraan pola, bukan kepastian. Jangan masukkan informasi rahasia.</p>
+  </main>
+  <footer class="site-footer shell"><a class="brand brand-small" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a><span data-i18n="footerLine">Keputusan tetap di tangan Anda.</span></footer>
+</body>
+</html>

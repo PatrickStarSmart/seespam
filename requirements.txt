@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+numpy
+google-auth-oauthlib
+google-api-python-client
+itsdangerous
+slowapi
+pytest

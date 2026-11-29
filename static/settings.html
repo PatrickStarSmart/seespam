@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Atur tema dan batas pemindaian Gmail SeeSpam.">
+  <title data-i18n="pageTitleSettings">Pengaturan — SeeSpam</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/settings.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+      <div class="nav-links">
+        <a href="/" data-i18n="navHome">Beranda</a><a href="/checker.html" data-i18n="navChecker">Periksa teks</a>
+        <a href="/inbox.html" data-i18n="navInbox">Inbox Gmail</a><a href="/help.html" data-i18n="navHelp">Bantuan</a>
+        <a class="active" href="/settings.html" aria-current="page" data-i18n="navSettings">Pengaturan</a><a href="/privacy.html" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <label class="language-control"><span data-i18n="language">Bahasa</span><select id="language-selector" aria-label="Bahasa" data-i18n-aria="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+    </nav>
+  </header>
+  <main class="shell page-main">
+    <section class="page-intro">
+      <p class="eyebrow" data-i18n="settingsEyebrow">Preferensi</p><h1 data-i18n="settingsTitle">Pengaturan</h1>
+      <p class="lead" data-i18n="settingsLead">Tema dan pilihan pemindaian disimpan di browser ini. Server tetap memvalidasi setiap batas.</p>
+    </section>
+    <div class="settings-grid">
+      <div class="settings-main">
+        <section class="panel settings-card" aria-labelledby="theme-title">
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="displayEyebrow">Tampilan</p><h2 id="theme-title" data-i18n="themeTitle">Tema tampilan</h2></div></div>
+          <p class="section-description" data-i18n="themeDesc">Pilih tema untuk semua halaman SeeSpam.</p>
+          <fieldset class="theme-options">
+            <legend class="sr-only" data-i18n="themeTitle">Tema tampilan</legend>
+            <label class="theme-choice"><input type="radio" name="theme" value="system"><span><strong data-i18n="themeSystem">Ikuti perangkat</strong><small data-i18n="themeSystemDesc">Gunakan tema sistem Anda</small></span></label>
+            <label class="theme-choice"><input type="radio" name="theme" value="light"><span><strong data-i18n="themeLight">Terang</strong><small data-i18n="themeLightDesc">Latar terang dengan kontras nyaman</small></span></label>
+            <label class="theme-choice"><input type="radio" name="theme" value="dark"><span><strong data-i18n="themeDark">Gelap</strong><small data-i18n="themeDarkDesc">Latar gelap untuk cahaya redup</small></span></label>
+          </fieldset>
+        </section>
+        <section class="panel settings-card scan-settings-card" aria-labelledby="gmail-settings-title">
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="readOnlyEyebrow">Pemindaian baca-saja</p><h2 id="gmail-settings-title" data-i18n="gmailSettingsTitle">Pemindaian Gmail</h2></div></div>
+          <p class="section-description" data-i18n="gmailSettingsDesc">Pilih jumlah, sumber, dan rentang pesan yang akan ditinjau.</p>
+          <div class="field"><label for="scan-count" data-i18n="countLabel">Jumlah pesan (maksimal 50)</label><input id="scan-count" type="number" min="1" max="50" value="30" inputmode="numeric"></div>
+          <div class="field"><label for="scan-source" data-i18n="sourceLabel">Sumber pesan</label><select id="scan-source">
+            <option value="inbox" data-i18n="sourceInbox">Inbox</option><option value="spam" data-i18n="sourceSpam">Spam</option>
+            <option value="promotions" data-i18n="sourcePromotions">Promosi</option><option value="updates" data-i18n="sourceUpdates">Pembaruan</option><option value="social" data-i18n="sourceSocial">Sosial</option>
+          </select></div>
+          <div class="field"><label for="sender-filter" data-i18n="senderLabel">Filter pengirim (opsional)</label><input id="sender-filter" type="text" maxlength="254" autocomplete="off" placeholder="nama@contoh.com atau contoh.com" data-i18n-placeholder="senderPlaceholder" aria-describedby="sender-help"><small id="sender-help" class="input-hint" data-i18n="senderHelp">Hanya alamat email atau domain yang diizinkan.</small></div>
+          <div class="field"><label for="scan-period" data-i18n="periodLabel">Rentang waktu</label><select id="scan-period">
+            <option value="24h" data-i18n="period24h">24 jam terakhir</option><option value="7d" selected data-i18n="period7d">7 hari terakhir</option>
+            <option value="30d" data-i18n="period30d">30 hari terakhir</option><option value="custom" data-i18n="periodCustom">Rentang khusus</option>
+          </select></div>
+          <div id="custom-dates" class="date-fields hidden">
+            <div class="field"><label for="date-from" data-i18n="dateFrom">Dari tanggal</label><input id="date-from" type="date"></div>
+            <div class="field"><label for="date-to" data-i18n="dateTo">Sampai tanggal</label><input id="date-to" type="date"></div>
+          </div>
+          <p class="input-hint" data-i18n="customLimit">Rentang khusus dibatasi maksimal 90 hari.</p>
+        </section>
+      </div>
+      <aside class="settings-summary panel">
+        <div><p class="eyebrow" data-i18n="settingsEyebrow">Preferensi</p><h2 data-i18n="settingsThemeStatus">Tema aktif</h2></div>
+        <dl><div><dt data-i18n="appearance">Tampilan</dt><dd id="sTheme">Ikuti perangkat</dd></div></dl>
+        <p id="status" class="status-message" role="status" aria-live="polite"></p>
+        <div class="action-row">
+          <button type="button" class="button button-primary" id="save" data-i18n="saveSettings">Simpan pengaturan</button>
+          <button type="button" class="button button-secondary" id="reset" data-i18n="resetSettings">Kembalikan bawaan</button>
+        </div>
+        <a class="text-link" href="/inbox.html" data-i18n="navInbox">Inbox Gmail</a>
+      </aside>
+    </div>
+    <p class="disclaimer" data-i18n="safeDisclaimer">Perkiraan pola, bukan kepastian. Jangan masukkan informasi rahasia.</p>
+  </main>
+  <footer class="site-footer shell"><a class="brand brand-small" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a><span data-i18n="footerLine">Keputusan tetap di tangan Anda.</span></footer>
+</body>
+</html>

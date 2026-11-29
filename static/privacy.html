@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Persetujuan dan penjelasan privasi pemindaian Gmail SeeSpam.">
+  <title data-i18n="pageTitlePrivacy">Privasi — SeeSpam</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+      <div class="nav-links">
+        <a href="/" data-i18n="navHome">Beranda</a><a href="/checker.html" data-i18n="navChecker">Periksa teks</a>
+        <a href="/inbox.html" data-i18n="navInbox">Inbox Gmail</a><a href="/help.html" data-i18n="navHelp">Bantuan</a>
+        <a href="/settings.html" data-i18n="navSettings">Pengaturan</a><a class="active" href="/privacy.html" aria-current="page" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <label class="language-control"><span data-i18n="language">Bahasa</span><select id="language-selector" aria-label="Bahasa" data-i18n-aria="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+    </nav>
+  </header>
+  <main class="shell page-main">
+    <section class="page-intro">
+      <p class="eyebrow" data-i18n="privacyEyebrow">Privasi dan persetujuan</p>
+      <h1 data-i18n="privacyTitle">Anda memilih apa yang dipindai.</h1>
+      <p class="lead" data-i18n="privacyLead">Hubungkan Gmail hanya setelah memahami data yang dibaca dan bagaimana hasilnya ditangani.</p>
+    </section>
+    <section class="privacy-list">
+      <article><span class="step-number">01</span><div><h2 data-i18n="privacyScopeTitle">Akses yang diminta</h2><p data-i18n="privacyScopeDesc">Aplikasi hanya meminta izin Gmail baca-saja. Aplikasi tidak dapat mengirim, mengubah, menghapus, atau mengelola email.</p></div></article>
+      <article><span class="step-number">02</span><div><h2 data-i18n="privacyProcessingTitle">Pemrosesan pesan</h2><p data-i18n="privacyProcessingDesc">Pemindaian mengambil pesan sesuai kategori, tanggal, dan batas jumlah yang Anda pilih. Isi dibaca di memori untuk dihitung; isi pesan tidak disimpan di server.</p></div></article>
+      <article><span class="step-number">03</span><div><h2 data-i18n="privacyTokenTitle">Token dan sesi</h2><p data-i18n="privacyTokenDesc">Token OAuth disimpan sementara di memori server, bukan di cookie atau browser. Cookie sesi bertanda tangan, HttpOnly, Secure, dan SameSite=Lax. Token hilang saat server dimulai ulang.</p></div></article>
+      <article><span class="step-number">04</span><div><h2 data-i18n="privacyLimitsTitle">Batas dan risiko</h2><p data-i18n="privacyLimitsDesc">Model memeriksa kata, kapital/simbol, tautan, dan angka. Hasil Safe/Review/Spam bukan jaminan keamanan. Lampiran dan gambar tidak dianalisis.</p></div></article>
+    </section>
+    <aside class="notice-card privacy-consent">
+      <span class="notice-symbol" aria-hidden="true">i</span>
+      <p data-i18n="privacyConsentText">Dengan mencentang persetujuan, Anda meminta SeeSpam membaca dan menganalisis pesan yang Anda pilih. Anda dapat memutuskan koneksi kapan saja.</p>
+    </aside>
+    <div class="action-row"><a class="button button-primary" href="/inbox.html" data-i18n="privacyBack">Kembali ke Inbox Gmail</a><span class="muted" data-i18n="privacyNoStorage">Tidak ada isi email yang disimpan.</span></div>
+  </main>
+  <footer class="site-footer shell"><a class="brand brand-small" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a><span data-i18n="footerLine">Keputusan tetap di tangan Anda.</span></footer>
+</body>
+</html>

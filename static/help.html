@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Panduan penggunaan, batasan, dan informasi model SeeSpam.">
+  <title data-i18n="pageTitleHelp">Bantuan — SeeSpam</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/i18n.js" defer></script>
+  <script src="/model.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Navigasi utama" data-i18n-aria="navAria">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a>
+      <div class="nav-links">
+        <a href="/" data-i18n="navHome">Beranda</a><a href="/checker.html" data-i18n="navChecker">Periksa teks</a>
+        <a href="/inbox.html" data-i18n="navInbox">Inbox Gmail</a><a class="active" href="/help.html" aria-current="page" data-i18n="navHelp">Bantuan</a>
+        <a href="/settings.html" data-i18n="navSettings">Pengaturan</a><a href="/privacy.html" data-i18n="navPrivacy">Privasi</a>
+      </div>
+      <label class="language-control"><span data-i18n="language">Bahasa</span><select id="language-selector" aria-label="Bahasa" data-i18n-aria="language"><option value="id">Bahasa Indonesia</option><option value="en">English</option></select></label>
+    </nav>
+  </header>
+  <main class="shell page-main">
+    <section class="page-intro">
+      <p class="eyebrow" data-i18n="helpEyebrow">Bantuan</p><h1 data-i18n="helpTitle">Panduan penggunaan SeeSpam</h1>
+      <p class="lead" data-i18n="helpLead">Jawaban ringkas untuk pemeriksaan teks, pemindaian Gmail, dan hasil model.</p>
+    </section>
+    <section class="faq-list" aria-label="Frequently asked questions">
+      <details><summary data-i18n="helpQuestion1">Bagaimana skor dihitung?</summary><p data-i18n="helpAnswer1">Model fuzzy menggabungkan kecocokan leksikon, huruf kapital/simbol, dan tautan/rangkaian angka. Skor bukan pemahaman semantik.</p></details>
+      <details><summary data-i18n="helpQuestion2">Apa arti Safe, Review, dan Spam?</summary><p data-i18n="helpAnswer2">Ambang awalnya Safe di bawah 40, Review dari 40 hingga kurang dari 55, dan Spam mulai 55. Ambang ini belum dikalibrasi dengan metrik evaluasi yang tersedia.</p></details>
+      <details><summary data-i18n="helpQuestion3">Apa yang dikirim ke Gmail?</summary><p data-i18n="helpAnswer3">Pemindaian memakai Gmail API baca-saja, kategori dan rentang pilihan, maksimal 50 pesan. Isi email tidak disimpan oleh SeeSpam.</p></details>
+      <details><summary data-i18n="helpQuestion4">Bagaimana jika hasilnya salah?</summary><p data-i18n="helpAnswer4">Periksa pengirim dan tautan secara mandiri. Jangan bagikan kata sandi atau kode OTP, dan jangan jadikan skor satu-satunya dasar keputusan.</p></details>
+      <details><summary data-i18n="helpQuestion5">Mengapa Google menolak akun saya?</summary><p data-i18n="helpAnswer5">Jika aplikasi OAuth masih dalam mode pengujian, pemilik harus menambahkan akun Anda pada daftar Test users di Google Cloud Console.</p></details>
+      <details><summary data-i18n="helpQuestion6">Apa batas pemindaian?</summary><p data-i18n="helpAnswer6">Pemindaian maksimum 50 pesan, satu pemindaian per sesi setiap 30 detik, dan rentang tanggal khusus maksimum 90 hari.</p></details>
+    </section>
+    <section class="content-section model-section" id="model-info">
+      <div class="section-heading"><div><p class="eyebrow">Transparency</p><h2 data-i18n="helpMetaTitle">Informasi model</h2></div></div>
+      <dl class="model-metadata">
+        <div><dt data-i18n="modelVersion">Versi</dt><dd id="model-version">…</dd></div>
+        <div><dt data-i18n="modelDate">Tanggal model</dt><dd id="model-date">…</dd></div>
+        <div><dt data-i18n="modelParameters">Parameter tersimpan</dt><dd id="model-parameters">…</dd></div>
+        <div><dt data-i18n="modelData">Data pelatihan</dt><dd id="model-data">…</dd></div>
+        <div><dt data-i18n="modelMetrics">Metrik evaluasi</dt><dd id="model-metrics">…</dd></div>
+        <div><dt data-i18n="modelThresholds">Ambang verdict</dt><dd id="model-thresholds">…</dd></div>
+      </dl>
+      <p id="model-status" class="status-message" role="status" aria-live="polite"></p>
+    </section>
+    <p class="disclaimer" data-i18n="safeDisclaimer">Perkiraan pola, bukan kepastian. Jangan masukkan informasi rahasia.</p>
+  </main>
+  <footer class="site-footer shell"><a class="brand brand-small" href="/"><span class="brand-mark" aria-hidden="true">S</span><span>SeeSpam</span></a><span data-i18n="footerLine">Keputusan tetap di tangan Anda.</span></footer>
+</body>
+</html>
