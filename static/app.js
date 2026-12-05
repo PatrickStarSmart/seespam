@@ -114,12 +114,34 @@
     status.classList.toggle("error", Boolean(isError));
   }
 
+  function renderCategoryGuide(data) {
+    const categories = [
+      { label: "safe", range: `0–<${data.thresholds.review}` },
+      { label: "review", range: `${data.thresholds.review}–<${data.thresholds.spam}` },
+      { label: "spam", range: `≥${data.thresholds.spam}` }
+    ];
+    const cards = categories.map(category => {
+      const current = category.label === data.label;
+      const card = element("div", undefined, `category-card ${category.label}${current ? " is-current" : ""}`);
+      card.setAttribute("role", "listitem");
+      if (current) card.setAttribute("aria-current", "true");
+      card.append(
+        element("strong", t(`verdict${category.label[0].toUpperCase()}${category.label.slice(1)}`), "category-name"),
+        element("span", category.range, "category-range")
+      );
+      if (current) card.append(element("span", t("categoryCurrent"), "category-current"));
+      return card;
+    });
+    $("#category-guide").replaceChildren(...cards);
+  }
+
   function renderPrediction(data) {
     latestPrediction = data;
     $("#result").classList.remove("hidden");
     const badge = $("#badge");
     badge.textContent = t(`verdict${data.label[0].toUpperCase()}${data.label.slice(1)}`);
     badge.className = `badge ${data.label}`;
+    renderCategoryGuide(data);
     $("#score").textContent = t("scoreLabel", { score: data.score });
     $("#thr").textContent = t("thresholdsLabel", data.thresholds);
     const processing = data.processing || {};

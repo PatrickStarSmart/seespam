@@ -488,6 +488,28 @@ textarea:focus-visible, input:focus-visible { border-color: var(--info); }
 .result-top { margin-bottom: var(--space-3); }
 .result-top .eyebrow { margin-bottom: var(--space-1); }
 .result-top h2 { margin: 0; font-size: 24px; }
+.category-guide-title { margin: 0 0 var(--space-2); font-size: 15px; }
+.category-guide {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.category-card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.category-card.is-current { border-width: 2px; background: var(--surface-soft); }
+.category-card.safe .category-name { color: var(--success); }
+.category-card.review .category-name { color: var(--warning); }
+.category-card.spam .category-name { color: var(--error); }
+.category-name { font-size: 12px; }
+.category-range, .category-current { color: var(--muted); font-size: 11px; }
+.category-current { color: var(--ink); font-weight: 700; }
 .badge {
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
